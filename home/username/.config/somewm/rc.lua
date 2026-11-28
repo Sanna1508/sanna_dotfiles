@@ -16,6 +16,7 @@ require("config.screen")
 -- wiboxs
 require("config.wiboxs.client_box")
 require("config.wiboxs.dashboard")
+require("config.wiboxs.power_box")
 
 -- menus
 require("config.menus.somewm_menu")
