@@ -129,6 +129,7 @@ keymap = [
 	{ on = [ "g", "c" ],       run = "cd ~/.config",     desc = "Go ~/.config" },
 	{ on = [ "g", "d" ],       run = "cd ~/Downloads",   desc = "Go ~/Downloads" },
 	{ on = [ "g", "l" ],       run = "cd ~/Projects",    desc = "Go ~/Projects" },
+	{ on = [ "g", "f" ],       run = "cd /data",    desc = "Go /data" },
 	{ on = [ "g", "<Space>" ], run = "cd --interactive", desc = "Jump interactively" },
 
 	# Tabs

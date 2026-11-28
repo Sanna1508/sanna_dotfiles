@@ -59,7 +59,7 @@ image-editor = [
 ]
 
 send-to-phone = [
-	{ run = '/home/sandrone/Projects/scripts/send_to_phone.sh %s', desc = "Send to phone", for = "unix", orphan = true },
+	{ run = 'kdeconnect-cli -n Phonefake --share %s', desc = "Send to phone", for = "unix", orphan = true },
 ]
 
 [open]
