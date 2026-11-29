@@ -8,8 +8,7 @@ local init_box = require("config.wiboxs.rounded_retangle_wibox")
 
 local brightness = require("config.widgets.brightness")
 local clock = require("config.widgets.clock")
-local volume = require("config.widgets.volume")
-local volume_mute_icon = require("config.icons.volume_mute")
+local volume = require("config.widgets.volume_widget")
 
 -- init layout
 local layout = wibox.widget({
@@ -21,9 +20,6 @@ local layout = wibox.widget({
 	},
 	{
 		widget = volume,
-	},
-	{
-		widget = wibox.widget.imagebox(volume_mute_icon, true, gears.shape.rectangle),
 	},
 	layout = wibox.layout.flex.vertical,
 })

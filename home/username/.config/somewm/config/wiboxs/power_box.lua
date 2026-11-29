@@ -6,27 +6,27 @@ local gears = require("gears")
 local beautiful = require("beautiful")
 local naughty = require("naughty")
 
-local icon_part = require("env").home .. "/.config/somewm/config/icons/"
+local icon_dir = gears.filesystem.get_configuration_dir() .. "config/icons/"
 
 local init_box = require("config.wiboxs.rounded_retangle_wibox")
 
 local shutdown = wibox.widget({
-	image = gears.color.recolor_image(icon_part .. "shutdown.svg", beautiful.bg_urgent),
+	image = gears.color.recolor_image(icon_dir .. "shutdown.svg", beautiful.bg_urgent),
 	resize = true,
 	widget = wibox.widget.imagebox,
 })
 local reboot = wibox.widget({
-	image = gears.color.recolor_image(icon_part .. "reboot.svg", beautiful.fg_focus),
+	image = gears.color.recolor_image(icon_dir .. "reboot.svg", beautiful.fg_focus),
 	resize = true,
 	widget = wibox.widget.imagebox,
 })
 local sleep = wibox.widget({
-	image = gears.color.recolor_image(icon_part .. "sleep.svg", beautiful.fg_focus),
+	image = gears.color.recolor_image(icon_dir .. "sleep.svg", beautiful.fg_focus),
 	resize = true,
 	widget = wibox.widget.imagebox,
 })
 local logout = wibox.widget({
-	image = gears.color.recolor_image(icon_part .. "logout.svg", beautiful.fg_focus),
+	image = gears.color.recolor_image(icon_dir .. "logout.svg", beautiful.fg_focus),
 	resize = true,
 	widget = wibox.widget.imagebox,
 })
@@ -72,7 +72,7 @@ local popup_grabber = awful.keygrabber({
 				message = "shutdown",
 			})
 		end),
-		awful.key({}, "space", function()
+		awful.key({}, "u", function()
 			naughty.notification({
 				message = "shutdown",
 			})

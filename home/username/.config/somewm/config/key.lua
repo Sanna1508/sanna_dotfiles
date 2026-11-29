@@ -10,9 +10,15 @@ local env = require("env")
 local terminal = env.terminal
 local launcher = env.launcher
 local super = env.super
-
+local vol_func = require("config.functions.volume_functions")
 -- apps spawn
 keyboard.append_global_keybindings({
+	key({ super }, "a", function()
+		naughty.notification({
+			message = tostring(vol_func.get_vol()) .. tostring(vol_func.get_mute()),
+		})
+	end, { description = "spawn a terminal", group = "basic" }),
+
 	key({ super }, "Return", function()
 		spawn(terminal)
 	end, { description = "spawn a terminal", group = "basic" }),

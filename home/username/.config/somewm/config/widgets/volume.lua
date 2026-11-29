@@ -2,16 +2,15 @@ local awful = require("awful")
 local spawn = require("awful.spawn")
 local wibox = require("wibox")
 local gears = require("gears")
-local gsurface = require("gears.surface")
 local beautiful = require("beautiful")
 local naughty = require("naughty")
 
 local container = require("config.widgets.container_a")
 
-local icon_dir = gears.filesystem.get_configuration_dir() .. "config/icon/"
+local icon_dir = gears.filesystem.get_configuration_dir() .. "config/icons/"
 
 local istimerended = false
-local mute_icon = { "󰝟", "󰕾" }
+local volume_icons = { "volume-x.svg", "volume-none.svg", "volume-low.svg", "volume-high.svg" }
 
 -- delayed timer for not making lag
 local timer = gears.timer({
@@ -23,8 +22,18 @@ local timer = gears.timer({
 	end,
 })
 
--- get a basic textbox
-local mutebox = wibox.widget.textbox(mute_icon[1])
+-- get a basic imagebox
+local volume_icon_box = wibox.widget({
+	image = gears.color.recolor_image(icon_dir .. volume_icons[1], "#FFFFFF"),
+	resize = true,
+	forced_height = 18,
+	widget = wibox.widget.imagebox,
+})
+
+local function change_volume_icon(i)
+	volume_icon_box.image = gears.color.recolor_image(icon_dir .. volume_icons[i], "#FFFFFF")
+	volume_icon_box:emit_signal("widget::redraw_needed")
+end
 
 -- get basic slider
 local volume_slider = wibox.widget({
@@ -83,14 +92,22 @@ local function update_slider(new_val)
 	volume_slider.value = new_val
 end
 
--- update mutebox
-local function update_mutebox()
+-- update volume_icon_box
+local function update_volume_icon_box()
 	awful.spawn.easy_async("pactl get-sink-mute @DEFAULT_SINK@", function(stdout)
 		local status = stdout:match("Mute:%s*(%a+)")
 		if status == "yes" then
-			mutebox.text = mute_icon[1]
+			change_volume_icon(1)
 		else
-			mutebox.text = mute_icon[2]
+			if get_vol() < 30 then
+				change_volume_icon(2)
+			else
+				if get_vol() < 60 then
+					change_volume_icon(3)
+				else
+					change_volume_icon(4)
+				end
+			end
 		end
 	end)
 end
@@ -109,29 +126,27 @@ volume_slider:connect_signal("property::value", function(slider)
 	end
 end)
 
-mutebox:connect_signal("button::press", function()
+volume_icon_box:connect_signal("button::press", function()
 	toggle_mute_state()
-	update_mutebox()
+	update_volume_icon_box()
 end)
 
 update_slider(get_vol() or 75)
-update_mutebox()
+update_volume_icon_box()
 
 local volume_widget = wibox.widget({
 	{
 		{
-			mutebox,
-			-- fill_vertical = true,
-			content_fill_vertical = true,
-			-- fill_horizontal = true,
-			-- content_fill_horizontal = true,
-			halign = "center",
-			widget = wibox.container.place,
+			{
+				volume_icon_box,
+				margins = 4,
+				widget = wibox.container.margin,
+			},
+			bg = beautiful.fg_normal,
+			shape = gears.shape.circle,
+			widget = wibox.container.background,
 		},
-		bg = beautiful.fg_normal,
-		fg = beautiful.bg_normal,
-		shape = gears.shape.circle,
-		widget = wibox.container.background,
+		widget = wibox.container.place,
 	},
 	{
 		volume_slider,

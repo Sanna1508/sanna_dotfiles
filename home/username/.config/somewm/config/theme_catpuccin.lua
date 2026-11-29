@@ -23,6 +23,9 @@ local lavender = "#b4befe"
 
 theme.font = "MapleMonoNFCN 8 semibold"
 
+theme.red = red
+theme.base = base
+
 theme.bg_normal = base
 theme.bg_focus = surface0
 theme.bg_urgent = red
