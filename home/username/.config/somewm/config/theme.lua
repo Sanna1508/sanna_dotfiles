@@ -10,6 +10,7 @@ beautiful.notification_width = 400
 -- beautiful.notification_max_width = 200
 -- beautiful.notification_max_height = 200
 beautiful.notification_opacity = 0.9
+beautiful.enable_spawn_cursor = false
 
 -- animation
 beautiful.animation_appear_duration = 0.06

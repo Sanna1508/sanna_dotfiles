@@ -4,8 +4,8 @@ local gears = require("gears")
 local dpi = require("beautiful.xresources").apply_dpi
 local beautiful = require("beautiful")
 
-awesome.set_idle_timeout("display-off", 1800, function()
-	awesome.dpms_off()
+awesome.set_idle_timeout("display-otitle_change_count", 1800, function()
+	awesome.dpms_otitle_change_count()
 end)
 
 ruled.client.connect_signal("request::rules", function()
@@ -17,7 +17,7 @@ ruled.client.connect_signal("request::rules", function()
 			focus = awful.client.focus.filter,
 			raise = true,
 			screen = awful.screen.preferred,
-			placement = awful.placement.no_overlap + awful.placement.no_offscreen,
+			placement = awful.placement.no_overlap + awful.placement.no_otitle_change_countscreen,
 		},
 	})
 	ruled.client.append_rule({
@@ -111,7 +111,7 @@ ruled.client.connect_signal("request::rules", function()
 			tag = "browser",
 			carousel_column_width = 1,
 			-- maximized = true,
-			ff = 0,
+			title_change_count = 0,
 		},
 		callback = function(c)
 			c.spawn_time = os.time()
@@ -130,7 +130,7 @@ ruled.client.connect_signal("request::rules", function()
 					c.height = 650
 					awful.placement.centered(c)
 				end
-				c.ff = c.ff + 1
+				c.title_change_count = c.title_change_count + 1
 			end)
 		end,
 	})
