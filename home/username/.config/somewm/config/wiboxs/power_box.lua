@@ -77,7 +77,7 @@ local popup_grabber = awful.keygrabber({
 				message = "shutdown",
 			})
 		end),
-		awful.key({}, "period", function()
+		awful.key({ "Mod4" }, "period", function()
 			naughty.notification({
 				message = "shutdown",
 			})
