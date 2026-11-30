@@ -107,18 +107,31 @@ client.connect_signal("request::default_mousebindings", function()
 	})
 end)
 
+local send_to_phone = false
 keyboard.append_global_keybindings({
+	key({ super, "Shift" }, "Print", function()
+		send_to_phone = not send_to_phone
+		naughty.notification({
+			title = "Screenshot",
+			message = (send_to_phone and "enable" or "disable") .. " send screenshot to Phonefake",
+		})
+	end),
+
 	-- Screenshot --
 	key({}, "Print", function()
 		local ss = screenshot({
 			interactive = true,
-			directory = "/tmp",
+			directory = env.home .. "/Pictures/Screenshots/",
 		})
 		ss:connect_signal("file::saved", function(_, file_path)
-			spawn.with_shell("wl-copy < " .. file_path .. " && rm " .. file_path)
+			if send_to_phone then
+				spawn.with_shell("wl-copy < " .. file_path .. " && kdeconnect-cli -n Phonefake --share " .. file_path)
+			else
+				spawn.with_shell("wl-copy < " .. file_path .. " && rm " .. file_path)
+			end
 			naughty.notification({
 				title = "Screenshot",
-				message = "saved screenshot",
+				message = "saved screenshot" .. (send_to_phone and " and sent to Phonefake "),
 			})
 		end)
 

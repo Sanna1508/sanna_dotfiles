@@ -19,10 +19,10 @@ local vol_box = wibox.widget({
 		awful.button({}, 1, function()
 			spawn("pactl set-sink-mute @DEFAULT_SINK@ toggle") -- click the icon to toggle mute
 		end),
-		awful.button({}, 4, function()
+		awful.button({}, 5, function()
 			spawn("pactl set-sink-volume @DEFAULT_SINK@ +10%")
 		end),
-		awful.button({}, 5, function()
+		awful.button({}, 4, function()
 			spawn("pactl set-sink-volume @DEFAULT_SINK@ -10%")
 		end),
 	},
@@ -45,10 +45,10 @@ local volume_bar = wibox.widget({
 	border_color = beautiful.border_color,
 	widget = wibox.widget.progressbar,
 	buttons = {
-		awful.button({}, 4, function()
+		awful.button({}, 5, function()
 			spawn("pactl set-sink-volume @DEFAULT_SINK@ +10%")
 		end),
-		awful.button({}, 5, function()
+		awful.button({}, 4, function()
 			spawn("pactl set-sink-volume @DEFAULT_SINK@ -10%")
 		end),
 	},
