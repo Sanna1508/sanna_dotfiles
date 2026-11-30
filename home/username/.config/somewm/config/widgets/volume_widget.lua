@@ -5,8 +5,6 @@ local gears = require("gears")
 local beautiful = require("beautiful")
 local naughty = require("naughty")
 
-local sliderbar = require("config.widgets.volume_box")
-
 --- create a volume iconn box
 local icon_dir = gears.filesystem.get_configuration_dir() .. "config/icons/"
 
@@ -17,6 +15,17 @@ local vol_box = wibox.widget({
 	resize = true,
 	forced_height = 18,
 	widget = wibox.widget.imagebox,
+	buttons = {
+		awful.button({}, 1, function()
+			spawn("pactl set-sink-mute @DEFAULT_SINK@ toggle") -- click the icon to toggle mute
+		end),
+		awful.button({}, 4, function()
+			spawn("pactl set-sink-volume @DEFAULT_SINK@ +10%")
+		end),
+		awful.button({}, 5, function()
+			spawn("pactl set-sink-volume @DEFAULT_SINK@ -10%")
+		end),
+	},
 })
 
 function vol_box:change_volume_icon(i, color)
@@ -25,12 +34,28 @@ function vol_box:change_volume_icon(i, color)
 	self:emit_signal("widget::redraw_needed")
 end
 
-vol_box:connect_signal("button::press", function()
-	spawn("pactl set-sink-mute @DEFAULT_SINK@ toggle") -- click the icon to toggle mute
-end)
+-- create volume bar
+local volume_bar = wibox.widget({
+	max_value = 100,
+	value = 0,
+	forced_height = 20,
+	forced_width = 100,
+	shape = gears.shape.rounded_bar,
+	border_width = 1,
+	border_color = beautiful.border_color,
+	widget = wibox.widget.progressbar,
+	buttons = {
+		awful.button({}, 4, function()
+			spawn("pactl set-sink-volume @DEFAULT_SINK@ +10%")
+		end),
+		awful.button({}, 5, function()
+			spawn("pactl set-sink-volume @DEFAULT_SINK@ -10%")
+		end),
+	},
+})
 
 -- update_vol function
-local function update_vol(new_vol)
+local function update_vol(new_vol, toggle_mute)
 	awful.spawn.easy_async_with_shell(
 		"pactl get-sink-volume @DEFAULT_SINK@ && pactl get-sink-mute @DEFAULT_SINK@",
 		function(stdout)
@@ -72,8 +97,30 @@ awful.spawn.with_line_callback("pactl subscribe", {
 	end,
 })
 
+-- layouting
+local volume_widget = wibox.widget({
+	{
+		{
+			vol_box,
+			margins = 6,
+			widget = wibox.container.margin,
+		},
+		bg = "#000000",
+		widget = wibox.container.background,
+	},
+	{
+		volume_bar,
+		bg = "#FFFFFF",
+		widget = wibox.container.background,
+	},
+	spacing = 3,
+	layout = wibox.layout.ratio.horizontal,
+})
+volume_widget:set_ratio(1, 0.16)
+volume_widget:set_ratio(2, 0.84)
+
 return wibox.widget({
-	vol_box,
-	margins = 6,
-	widget = wibox.container.margin,
+	volume_widget,
+	height = 32,
+	widget = wibox.container.constraint,
 })
