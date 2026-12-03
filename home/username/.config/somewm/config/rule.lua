@@ -206,6 +206,19 @@ ruled.client.connect_signal("request::rules", function()
 			border_width = 0,
 		},
 	})
+	-- gnome polkit
+	ruled.client.append_rule({
+		id = "gnome polkit",
+		rule = { name = "^Authenticate$" },
+		properties = {
+			ontop = true,
+			placement = awful.placement.centered,
+			width = 706,
+			height = 221,
+			-- border_width = 0,
+		},
+	})
+
 	-- System tool
 	ruled.client.append_rule({
 		id = "system tool",

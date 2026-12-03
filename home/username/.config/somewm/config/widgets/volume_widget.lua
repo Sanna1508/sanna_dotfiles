@@ -5,6 +5,9 @@ local gears = require("gears")
 local beautiful = require("beautiful")
 local naughty = require("naughty")
 
+local prefer_height = 32
+local prefer_width = 32
+
 --- create a volume iconn box
 local icon_dir = gears.filesystem.get_configuration_dir() .. "config/icons/"
 
@@ -13,17 +16,21 @@ local volume_icons = { "volume-x.svg", "volume-none.svg", "volume-low.svg", "vol
 local vol_box = wibox.widget({
 	image = gears.color.recolor_image(icon_dir .. volume_icons[1], beautiful.fg_focus),
 	resize = true,
-	forced_height = 18,
+	-- valign = true,
+	-- halign = true,
 	widget = wibox.widget.imagebox,
 	buttons = {
 		awful.button({}, 1, function()
-			spawn("pactl set-sink-mute @DEFAULT_SINK@ toggle") -- click the icon to toggle mute
+			spawn("pactl set-sink-mute @DEFAULT_SINK@ toggle", false) -- click the icon to toggle mute
+		end),
+		awful.button({}, 3, function()
+			spawn("pactl set-sink-volume @DEFAULT_SINK@ +10%", false)
 		end),
 		awful.button({}, 5, function()
-			spawn("pactl set-sink-volume @DEFAULT_SINK@ +10%")
+			spawn("pactl set-sink-volume @DEFAULT_SINK@ +5%", false)
 		end),
 		awful.button({}, 4, function()
-			spawn("pactl set-sink-volume @DEFAULT_SINK@ -10%")
+			spawn("pactl set-sink-volume @DEFAULT_SINK@ -5%", false)
 		end),
 	},
 })
@@ -37,48 +44,66 @@ end
 -- create volume bar
 local volume_bar = wibox.widget({
 	max_value = 100,
-	value = 0,
-	forced_height = 20,
-	forced_width = 100,
+	value = 50,
 	shape = gears.shape.rounded_bar,
-	border_width = 1,
-	border_color = beautiful.border_color,
+	border_width = 0,
+	color = beautiful.fg_focus,
+	background_color = beautiful.overlay,
 	widget = wibox.widget.progressbar,
 	buttons = {
 		awful.button({}, 5, function()
-			spawn("pactl set-sink-volume @DEFAULT_SINK@ +10%")
+			spawn("pactl set-sink-volume @DEFAULT_SINK@ +5%", false)
 		end),
 		awful.button({}, 4, function()
-			spawn("pactl set-sink-volume @DEFAULT_SINK@ -10%")
+			spawn("pactl set-sink-volume @DEFAULT_SINK@ -5%", false)
 		end),
 	},
 })
 
+function volume_bar:change_volume_bar(value)
+	if value then
+		self.value = value
+	end
+end
+function volume_bar:change_volume_color(color)
+	self.color = color or beautiful.fg_focus
+end
+
+-- volume_bar:connect_signal("button::press", function(_, lx, _, button, _, widget)
+-- 	local pos_x = math.floor(lx * 100 / widget.width)
+-- 	if button == 1 then
+-- 		spawn("pactl set-sink-volume @DEFAULT_SINK@ " .. tostring(pos_x) .. "%", false)
+-- 	end
+-- end)
+
 -- update_vol function
-local function update_vol(new_vol, toggle_mute)
-	awful.spawn.easy_async_with_shell(
+local function update_vol()
+	spawn.easy_async_with_shell(
 		"pactl get-sink-volume @DEFAULT_SINK@ && pactl get-sink-mute @DEFAULT_SINK@",
 		function(stdout)
 			local cur_vol = tonumber(stdout:match("(%d+)%%"))
-			if new_vol and cur_vol ~= new_vol then
-				cur_vol = new_vol
-			end
 			local mute_status = (stdout:match("Mute:%s*(%a+)") == "yes") -- expect bool
 
 			if mute_status then
-				vol_box:change_volume_icon(1)
-			elseif cur_vol <= 30 then
-				vol_box:change_volume_icon(2)
-			elseif cur_vol <= 60 then
-				vol_box:change_volume_icon(3)
-			elseif cur_vol <= 90 then
+				vol_box:change_volume_icon(1, beautiful.base)
+			elseif cur_vol > 100 then
+				vol_box:change_volume_icon(4, beautiful.red)
+				spawn("pactl set-sink-volume @DEFAULT_SINK@ 100%", false) -- cause update_vol(), but just for 1 time
+			elseif cur_vol >= 90 then
+				vol_box:change_volume_icon(4, beautiful.red)
+			elseif cur_vol >= 60 then
 				vol_box:change_volume_icon(4)
-			elseif cur_vol <= 100 then
-				vol_box:change_volume_icon(4, beautiful.red)
+			elseif cur_vol >= 30 then
+				vol_box:change_volume_icon(3)
 			else
-				vol_box:change_volume_icon(4, beautiful.red)
-				awful.spawn("pactl set-sink-volume @DEFAULT_SINK@ 100%")
+				vol_box:change_volume_icon(2)
 			end
+			if cur_vol >= 90 then
+				volume_bar:change_volume_color(beautiful.red)
+			else
+				volume_bar:change_volume_color()
+			end
+			volume_bar:change_volume_bar(cur_vol)
 		end
 	)
 end
@@ -101,26 +126,44 @@ awful.spawn.with_line_callback("pactl subscribe", {
 local volume_widget = wibox.widget({
 	{
 		{
-			vol_box,
-			margins = 6,
-			widget = wibox.container.margin,
+			{
+				{
+					vol_box,
+					left = 8,
+					widget = wibox.container.margin,
+				},
+				height = 24,
+				widget = wibox.container.constraint,
+			},
+			widget = wibox.container.place,
 		},
-		bg = "#000000",
+		bg = beautiful.overlay,
+		shape = gears.shape.circle,
 		widget = wibox.container.background,
 	},
 	{
-		volume_bar,
-		bg = "#FFFFFF",
-		widget = wibox.container.background,
+		{
+			volume_bar,
+			height = 32,
+			widget = wibox.container.constraint,
+		},
+		widget = wibox.container.place,
 	},
 	spacing = 3,
 	layout = wibox.layout.ratio.horizontal,
 })
-volume_widget:set_ratio(1, 0.16)
-volume_widget:set_ratio(2, 0.84)
+volume_widget:set_ratio(1, 0.1)
+volume_widget:set_ratio(2, 0.9)
 
 return wibox.widget({
-	volume_widget,
-	height = 32,
+	{
+		volume_widget,
+		shape = gears.shape.rounded_bar,
+		border_width = 1,
+		border_color = beautiful.fg_focus,
+		border_strategy = "none",
+		widget = wibox.container.background,
+	},
+	height = 34,
 	widget = wibox.container.constraint,
 })

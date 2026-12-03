@@ -16,17 +16,27 @@ local layout = wibox.widget({
 		widget = clock,
 	},
 	{
-		widget = brightness,
+		brightness,
+		bg = "#123534",
+		widget = wibox.container.background,
+	},
+	{
+		widget = clock,
 	},
 	{
 		widget = volume,
+		col_span = 2,
 	},
-	layout = wibox.layout.flex.vertical,
+	column_count = 3,
+	row_count = 3,
+	expand = true,
+	homogeneous = false,
+	layout = wibox.layout.grid,
 })
 
 -- init a dashboard per screen
 awful.screen.connect_for_each_screen(function(s)
-	s.dashboard = init_box(s, 0.18, 0.81, 0.9, 0.05)
+	s.dashboard = init_box(s, 0.5, 0.25, 0.9, 0.05, 1)
 	s.dashboard.widget = layout
 end)
 

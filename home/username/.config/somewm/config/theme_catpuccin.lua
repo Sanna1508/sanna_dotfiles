@@ -25,6 +25,7 @@ theme.font = "MapleMonoNFCN 8 semibold"
 
 theme.red = red
 theme.base = base
+theme.overlay = overlay0
 
 theme.bg_normal = base
 theme.bg_focus = surface0

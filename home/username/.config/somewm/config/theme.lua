@@ -28,6 +28,6 @@ beautiful.useless_gap = 5
 -- casrousel layout
 beautiful.carousel_default_column_width = 0.75
 beautiful.animation_layout_duration = 0.3
-beautiful.carousel_center_mode = "on-overflow"
+-- beautiful.carousel_center_mode = "never"
 -- beautiful.carousel_peek_width = 10
 -- beautiful.carousel_dynamic_peek_width = 40

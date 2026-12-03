@@ -69,7 +69,6 @@ rules = [
 	# Text
 	{ mime = "text/*", use = [ "edit", "reveal", "send-to-phone" ] },
 	# Image
-	{ mime = "image/svg+xml", use = [ "image-editor", "open", "reveal", "send-to-phone" ] },
 	{ mime = "image/*", use = [ "open", "image-editor", "reveal", "send-to-phone" ] },
 	# Media
 	{ mime = "{audio,video}/*", use = [ "play", "reveal", "send-to-phone" ] },

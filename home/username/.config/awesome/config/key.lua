@@ -118,14 +118,14 @@ keyboard.append_global_keybindings({
 	--
 	-- 	ss:refresh()
 	-- end),
-	awful.key({}, "Print", function()
-		awful.spawn.with_shell("maim -s | xclip -selection clipboard -t image/png")
-	end, { description = "printscreen", group = "screenshot" }),
+	-- awful.key({}, "print", function()
+	-- 	awful.spawn.with_shell("maim -s | xclip -selection clipboard -t image/png")
+	-- end, { description = "printscreen", group = "screenshot" }),
 
 	-- Recording --
-	key({ super }, "Print", function()
-		spawn.with_shell(os.getenv("HOME") .. "/.local/bin/ffmpeg_recorder.sh")
-	end),
+	--    key({ super }, "Print", function()
+	--      spawn.with_shell(os.getenv("HOME") .. "/.local/bin/ffmpeg_recorder.sh")
+	-- end),
 })
 
 -- audio (requires wpctl from wireplumber)
