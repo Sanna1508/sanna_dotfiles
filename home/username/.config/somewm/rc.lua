@@ -10,13 +10,12 @@ require("config.signal")
 
 require("awful.autofocus")
 
-require("config.key")
 require("config.screen")
+require("keys")
 
 -- wiboxs
-require("config.wiboxs.client_box")
-require("config.wiboxs.dashboard")
-require("config.wiboxs.power_box")
+-- require("config.wiboxs.dashboard")
+require("wiboxs")
 
 -- menus
 require("config.menus.somewm_menu")

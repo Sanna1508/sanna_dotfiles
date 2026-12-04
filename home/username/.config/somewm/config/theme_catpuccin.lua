@@ -24,6 +24,7 @@ local lavender = "#b4befe"
 theme.font = "MapleMonoNFCN 8 semibold"
 
 theme.red = red
+theme.blue = blue
 theme.base = base
 theme.overlay = overlay0
 
