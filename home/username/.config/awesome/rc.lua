@@ -12,5 +12,4 @@ require("config.wibox")
 require("awful.autofocus")
 
 require("config.key")
-require("config.capture_method")
 require("config.screen")

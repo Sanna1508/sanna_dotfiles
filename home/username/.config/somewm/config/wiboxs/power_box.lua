@@ -67,26 +67,23 @@ local popup_grabber = awful.keygrabber({
 		end
 	end,
 	keybindings = {
-		awful.key({}, "Tab", function()
-			naughty.notification({
-				message = "shutdown",
-			})
+		awful.key({}, "1", function()
+			awful.spawn("systemctl poweroff")
 		end),
-		awful.key({}, "u", function()
-			naughty.notification({
-				message = "shutdown",
-			})
+		awful.key({}, "2", function()
+			awful.spawn("systemctl reboot")
 		end),
-		awful.key({ "Mod4" }, "period", function()
-			naughty.notification({
-				message = "shutdown",
-			})
+		awful.key({}, "3", function()
+			awful.spawn("systemctl suspend")
+		end),
+		awful.key({}, "4", function()
+			awesome.quit()
 		end),
 	},
 })
 
 awful.screen.connect_for_each_screen(function(s)
-	s.powerbox = init_box(s, 0.4, 0.3, 0.2, 0.4)
+	s.powerbox = init_box(s, 0.4, 0.3, 0.2, 0.4, nil, true)
 	s.powerbox.widget = layout
 	s.powerbox:connect_signal("property::visible", function(w)
 		if w.visible then

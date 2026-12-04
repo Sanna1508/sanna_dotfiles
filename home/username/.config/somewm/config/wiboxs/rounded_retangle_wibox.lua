@@ -3,7 +3,7 @@ local beautiful = require("beautiful")
 local awful = require("awful")
 local gears = require("gears")
 
-return function(s, boxwidth_percent, x, boxheight_percent, y, opacity)
+return function(s, boxwidth_percent, x, boxheight_percent, y, opacity, ontop)
 	boxwidth_percent = (boxwidth_percent > 0 and boxwidth_percent <= 1 and boxwidth_percent) or 0.1
 	boxheight_percent = (boxheight_percent > 0 and boxheight_percent <= 1 and boxheight_percent) or 0.1
 	x = (x > 0 and x <= 1 and x) or 0
@@ -11,7 +11,7 @@ return function(s, boxwidth_percent, x, boxheight_percent, y, opacity)
 	-- init wibox
 	local mypanel = wibox({
 		visible = false,
-		ontop = false,
+		ontop = ontop or false,
 
 		screen = s,
 		x = s.geometry.width * x,

@@ -36,7 +36,7 @@ local layout = wibox.widget({
 
 -- init a dashboard per screen
 awful.screen.connect_for_each_screen(function(s)
-	s.dashboard = init_box(s, 0.5, 0.25, 0.9, 0.05, 1)
+	s.dashboard = init_box(s, 0.5, 0.25, 0.9, 0.05, nil, true)
 	s.dashboard.widget = layout
 end)
 

@@ -59,6 +59,7 @@ function class:set_client_text_box(c)
 		.. string.xml_escape((c and c.ontop) and "ontop/" or "")
 		.. string.xml_escape((c and c.sticky) and "sticky/" or "")
 		.. string.xml_escape(((c and c.above) and "above/") or ((c and c.below) and "below/") or "")
+		.. string.xml_escape((c and c.fullscreen) and "fullscreen/" or "")
 		.. string.xml_escape((c and c.maximized) and "maximized/" or "")
 		.. string.xml_escape((c and c.floating) and "floating/" or "")
 		.. "</i>"

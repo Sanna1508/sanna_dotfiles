@@ -38,12 +38,6 @@ local wmmenu = awful.menu({
 			end,
 		},
 		{ "restart", awesome.restart },
-		{
-			"quit",
-			function()
-				awesome.quit()
-			end,
-		},
 	},
 })
 

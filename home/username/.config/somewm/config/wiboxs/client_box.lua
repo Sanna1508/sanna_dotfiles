@@ -37,7 +37,7 @@ local function update(c)
 end
 
 awful.screen.connect_for_each_screen(function(s)
-	s.clientbox = init_box(s, 0.2, 0.4, 0.1, 0.75)
+	s.clientbox = init_box(s, 0.2, 0.4, 0.1, 0.75, nil, true)
 	s.clientbox.widget = layout
 	s.clientbox.timer = addtimerforclientbox(s)
 end)
