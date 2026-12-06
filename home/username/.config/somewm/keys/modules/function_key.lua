@@ -25,16 +25,21 @@ keyboard.append_global_keybindings({
 			interactive = true,
 			directory = env.home .. "/Pictures/Screenshots/",
 		})
+
 		ss:connect_signal("file::saved", function(_, file_path)
 			if send_to_phone then
 				spawn.with_shell("wl-copy < " .. file_path .. " && kdeconnect-cli -n Phonefake --share " .. file_path)
+				naughty.notification({
+					title = "Screenshot",
+					message = "saved screenshot and sent to Phonefake",
+				})
 			else
-				spawn.with_shell("wl-copy < " .. file_path .. " && rm " .. file_path)
+				spawn.with_shell("wl-copy < " .. file_path)
+				naughty.notification({
+					title = "Screenshot",
+					message = "saved screenshot",
+				})
 			end
-			naughty.notification({
-				title = "Screenshot",
-				message = "saved screenshot" .. (send_to_phone and " and sent to Phonefake "),
-			})
 		end)
 
 		ss:refresh()

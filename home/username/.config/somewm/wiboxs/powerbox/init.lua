@@ -14,9 +14,9 @@ return function(s)
 		ontop = true,
 		screen = s,
 		x = s.geometry.width * 0.25,
-		y = s.geometry.height * 0.1,
+		y = s.geometry.height * 0.4,
 		width = s.geometry.width * 0.5,
-		height = s.geometry.height * 0.8,
+		height = s.geometry.height * 0.2,
 
 		shape = gears.shape.rounded_rect,
 

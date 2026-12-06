@@ -47,3 +47,7 @@ client.connect_signal("focus", function(c)
 		end
 	end
 end)
+
+awesome.set_idle_timeout("display-otitle_change_count", 1800, function()
+	awesome.dpms_otitle_change_count()
+end)

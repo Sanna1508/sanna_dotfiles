@@ -16,8 +16,6 @@ local volume_icons = { "volume-x.svg", "volume-none.svg", "volume-low.svg", "vol
 local vol_box = wibox.widget({
 	image = gears.color.recolor_image(icon_dir .. volume_icons[1], beautiful.fg_focus),
 	resize = true,
-	valign = true,
-	halign = true,
 	-- auto_dpi = true,
 	-- dpi = 18,
 	horizontal_fit_policy = "fit",
@@ -132,7 +130,7 @@ local volume_widget = wibox.widget({
 			{
 				{
 					{
-						-- vol_box,
+						vol_box,
 						widget = wibox.container.place,
 					},
 					border_width = 4,

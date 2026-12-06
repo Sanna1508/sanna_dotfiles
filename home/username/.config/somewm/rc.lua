@@ -4,9 +4,9 @@ require("config.theme")
 require("config.wallpaper")
 
 require("config.start")
-require("config.rule")
+require("rules")
 require("config.noti")
-require("config.signal")
+require("signals")
 
 require("awful.autofocus")
 
